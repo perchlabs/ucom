@@ -59,6 +59,15 @@ bun)
     BUILDER="$BUILDER --production"
   fi
 ;;
+rolldown)
+  BUILDER="bun x rolldown \"$SRC_FILE\" --file=\"$DST_FILE\""
+  if [[ -n "$DEV_MODE" ]]; then
+    BUILDER="$BUILDER --watch"
+  else
+    BUILDER="$BUILDER --minify"
+  fi
+;;
+
 *)
   echo "Unknown build utility." >&2
   exit 1
