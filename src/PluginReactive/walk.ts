@@ -127,7 +127,6 @@ const dataWalkDef = makeWalkDefinition({
 })
 
 const containerWalkDef = makeWalkDefinition({
-  // '#show': _show,
   '()': _effect,
   '?': _attribute,
   '@': _event,

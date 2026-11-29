@@ -1,8 +1,10 @@
+
 # Ucom - Utterly Unified Components.
 
 Ucom is a buildless declarative [custom element](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements) framework.
 
-* ucom (`21.4k` minified) (`9.3k` gzipped)
+- `21.2k` minified
+- `9.3k` gzipped
 
 **Notice** This technology is currently unversioned.
 
@@ -54,6 +56,238 @@ Create an immediately executed component app with an empty `#com` attribute.
 </template>
 ```
 
+### Theming
+
+Element IDs are sandboxed via shadow dom.
+
+```html
+<template #com>
+  <header id="header">Stylized Component</header>
+  <main>Component Body</main>
+
+  <style>
+    #header {
+      color: green;
+    }
+    main {
+      color: blue;
+    }
+  </style>
+</template>
+```
+
+## Normal Directives
+
+| Symbol | Description |
+| ------ | ----------- |
+| [$](#reactive-data) | reactive data |
+| [@](#event-handler) | event handler |
+| [%%](#print-clean-text)<br>[$%%](#print-clean-text) | text (clean text) |
+| [!!](#print-raw-html)<br>[$!!](#print-raw-html) | html (unescaped HTML) |
+| [--](#css-custom-properties)<br>[$--](#css-custom-properties) | [CSS Custom Property](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) |
+| [?](#parameters) | parameter (offers special case ?class and ?style) |
+| [()](#reactive-effect) | effect runner |
+
+### Essential Examples:
+
+```html
+<!-- Declare count to zero, prints count, increments count on click -->
+<div $count=0 %%count @click="count++"></div>
+```
+
+If normal directives are used on a `<meta>` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element) then its effect will be injected within the current scope.
+
+```html
+<!-- Use meta block to declare variable for entire scope -->
+<meta $count=0>
+<!-- Print count -->
+<meta %%count>
+<!-- Increment count -->
+<div @click="count++">Increment</div>
+```
+
+### Event Handler
+
+```html
+<div @click="alert('here')">
+<div @click="() => alert('there')">
+```
+
+### Reactive Data
+
+```html
+<div $count=0 @click="alert(count)"></div>
+```
+
+```html
+<meta
+  $var1=5
+  $var2=2
+>
+
+<!-- Print var1 -->
+<div %%var1>
+<!-- Print var2 -->
+<div %%var2>
+<!-- Print dynamic expression -->
+<div %%="`var1 + var2`">
+```
+
+Use reactive data modifiers `save`, `sync`, `calc`.
+
+```html
+<meta
+  $normal=0
+  $persist.save=0
+  $share.sync=0
+  $total.calc="() => normal + persist + share"
+>
+
+<!-- Normal store counter -->
+<button @click="normal++"><meta %%normal> times</button>
+
+<!-- Changes will be syncronized across all elements of the same name. -->
+<button @click="share++"><meta %%share> times</button>
+
+<!-- Will be both syncronized and persisted across all instances of this web component. -->
+<button @click="persist++" %%="`${persist} times`"></button>
+
+<div>You have clicked a total of <meta %%total> times</div>
+```
+
+### Text Handling
+
+#### Print clean text
+
+```html
+<div $val="'hello'" %%val></div>
+```
+
+```html
+<div $%%count="0"></div>
+<div @click="count++">Increment</div>
+```
+
+```html
+<div %%="'hello1'"></div>
+```
+
+#### Print raw html
+
+```html
+<div $val="'<div>hello</div>'" !!val></div>
+```
+
+```html
+<div !!="'<div>hello</div>'"></div>
+```
+
+### Parameters
+
+It's easy to add js properties and html attributes to your components using the `param` void element (no closing tag needed).
+
+```html
+<my-counter count="5"></my-counter>
+
+<template #com="my-counter">
+  <param $count.int=0>
+
+  <button @click="count++"><meta %%count> times</button>
+</template>
+```
+
+### Reactive Effect
+
+```html
+<meta
+  $count=0
+  ()="console.log(`count: ${count}`)"
+>
+<div @click="count++">Increment</div>
+```
+
+```html
+<meta $count=0>
+<div @click="count++">Increment</div>
+
+<script>
+  export function connectedCallback() {
+    this.$effect(() => {
+      console.log(`count: ${this.$data.count}`)
+    })
+  }
+</script>
+
+```
+
+### CSS Custom Properties
+
+It's possible to bridge the gap between JS and CSS using `--` and `$--` directives to pass reactive data to CSS using [CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties).
+
+```html
+<my-color></my-color>
+<my-color color="purple"></my-color>
+
+<template #com="my-color">
+  <!-- Create element attribute and property defaulting to green. -->
+  <param $color="'green'">
+  <!-- Have the CSS custom property track the element attribute -->
+  <meta --color>
+
+  <!-- Print the current color of the component -->
+  <meta %%color> color component
+
+  <!-- Define the Shadow Root Host color using the CSS custom property -->
+  <style>
+    :host {
+      color: var(--color);
+    }
+  </style>
+</template>
+```
+
+### Branch Directives
+
+- `#if`
+  - `#else`
+  - `#else-if`
+- [Promises and Fetch](#promise-and-fetch) (`#await`, `#get`, `#query`, `#post`, `#put`, `#patch`, `#delete`) and (`#then` `#catch`)
+- [#each](#loop-iteration)
+- `#as`
+
+### Loop Iteration
+
+```html
+<template #com>
+  <div #each="n in 10" @click="alert(n)" %%n></div>
+
+  <meta $arr="['a', 'b', 'c']">
+  <div #each="c in arr" %%c></div>
+</template>
+```
+
+### Promise and Fetch
+
+`#await`, `#then`, `catch` promise handling with [Svelte-like](https://svelte.dev/docs/svelte/await) syntax.
+
+```html
+<template #com>
+  <meta
+    $set-promise="() => new Promise(resolve => setTimeout(resolve, 1000))"
+    $p="setPromise()"
+  >
+
+  <button @click="p = setPromise()">Reset</button>
+
+  <div #await="p">
+    pending
+  </div>
+  <div #then>
+    resolved
+  </div>
+</template>
+```
+
 ### Importing
 
 You can use the `source` tag inside of any component to declaratively import component dependencies.
@@ -66,7 +300,6 @@ You can use the `source` tag inside of any component to declaratively import com
   <other-component><other-component>
 </template>
 ```
-
 
 ```html
 <!-- /components/other-component.html -->
@@ -174,62 +407,7 @@ The component will be a `.html` file with the same name as the `.ucom` directory
 </style>
 ```
 
-### Template Directives
-
-- `#if` (`#else`, `#else-if`)
-- `#each`
-- `#as`
-- `#await` (`#then`, `#catch`)
-- `#show`
-- `$` data
-- `--` [CSS Custom Property](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
-- `%%` text (unescaped HTML with .html modifier)
-- `!!` html unescaped HTML
-- `$--` combined data with CSS Custom Property
-- `$!!` combined data with unescaped HTML output
-- `@` handler
-- `?` parameter (offers special case ?class and ?style)
-- `()` effect runner.
-
-#### `meta` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element) Directives
-
-These directives may appear on a `meta` element.  It will be injected within the current scope.  Ex. `<meta $count=0>`
-
-`$`, `--`, `%%`, `!!`, `$--`, `$%%`, `$!!`, `()`
-
-#### Examples
-
-`#each` iteration
-
-```html
-<template #com>
-  <div #each="n in 10" @click="alert(n)" %%n></div>
-
-  <meta $arr="['a', 'b', 'c']">
-  <div #each="c in arr" %%c></div>
-</template>
-```
-
-`#await`, `#then`, `catch` promise handling with [Svelte-like](https://svelte.dev/docs/svelte/await) syntax.
-
-```html
-<template #com>
-  <meta
-    $set-promise="() => new Promise(resolve => setTimeout(resolve, 1000))"
-    $p="setPromise()"
-  >
-
-  <button @click="p = setPromise()">Reset</button>
-
-  <div #await="p">
-    pending
-  </div>
-  <div #then>
-    resolved
-  </div>
-</template>
-```
-
+### Advanced Examples
 
 ```html
 <template #com>
@@ -252,150 +430,7 @@ These directives may appear on a `meta` element.  It will be injected within the
 </template>
 ```
 
-You can use the store to gain access to reactive data by declaring it in a `meta` void tag (no closing tag required).
-
-Use modifiers `.sync`, `.save` or `.calc`.
-
-```html
-<template #com>
-  <!-- data is flexible -->
-  <meta
-    $count=1
-    $double.calc="() => count * 2"
-    $.calc="{triple: () => count * 3}"
-    ()="console.log('count: ', count)"
-  >
-
-  <button @click="count++">Once: <meta %%count></button>
-
-  <div>Double it <meta %%double></div>
-
-  <div>Triple it <meta %%triple></div>
-
-  <script>
-    export function connectedCallback() {
-      this.$effect(() => console.log('double: ', this.$data.double))
-    }
-  </script>
-</template>
-```
-
-#### Syncronized and Persistent Reactive Data
-
-```html
-<template #com>
-  <meta
-    $normal=0
-    $persist.save=0
-    $share.sync=0
-    $total.calc="() => normal + persist + share"
-  >
-
-  <!-- Normal store counter -->
-  <button @click="normal++"><meta %%normal> times</button>
-
-  <!-- Changes to this counter will be syncronized across all elements of the same name. -->
-  <button @click="share++"><meta %%share> times</button>
-
-  <!-- This counter will be both syncronized and persisted across all instances of this element -->
-  <!-- of the same name (and page refreshes of this self-instantiated custom element) -->
-  <button @click="persist++"><meta %%persist> times</button>
-
-  <div>You have clicked a total of <meta %%total> times</div>
-</template>
-```
-
-It's easy to add js properties and html attributes to your components using the `param` void element (no closing tag needed).
-
-```html
-<my-counter count="5"></my-counter>
-
-<template #com="my-counter">
-  <param $count.int=0>
-
-  <button @click="count++"><meta %%count> times</button>
-</template>
-```
-
-### Theming
-
-Element IDs are sandboxed via shadow dom.
-
-```html
-<template #com>
-  <header id="header">Stylized Component</header>
-  <main>Component Body</main>
-
-  <style>
-    #header {
-      color: green;
-    }
-    main {
-      color: blue;
-    }
-  </style>
-</template>
-```
-
-[CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) can be added using `--` directive.  You may choose a different store variable name by specifying a value.  Directives used on `meta` elements are injected into the current scope.
-
-```html
-<template #com>
-  <meta $color="'red'">
-  <meta --color>
-
-  <main>
-    Main color
-  </main>
-
-  <button @click="color = 'red'">red</button>
-  <button @click="color = 'green'">green</button>
-  <button @click="color = 'blue'">blue</button>
-
-  <style>
-    main {
-      color: var(--color);
-    }
-  </style>
-</template>
-```
-
-```html
-<template #com>
-  <!-- Combine '$' and '--' directives -->
-  <meta $--color="'green'">
-
-  green color component
-
-  <style>
-    :host {
-      color: var(--color);
-    }
-  </style>
-</template>
-```
-
-```html
-<my-color></my-color>
-<my-color color="purple"></my-color>
-
-<template #com="my-color">
-  <!-- Create element attribute and property defaulting to green. -->
-  <param $color="'green'">
-  <!-- Have the CSS custom property track the element attribute -->
-  <meta --color>
-
-  <!-- Print the current color of the component -->
-  <meta %%color> color component
-
-  <!-- Define the Shadow Root Host color using the CSS custom property -->
-  <style>
-    :host {
-      color: var(--color);
-    }
-  </style>
-</template>
-```
+### Advanced Theming
 
 You can "pierce" the shadow dom of a component with themes by adding the `#com` attribute to the `style` or `link` element.  Ucom will add this styling to all custom elements by adding it to its `adoptedStyleSheets`.
 
@@ -411,7 +446,6 @@ You may also use a dynamic CSS `@import` within the `style` tag of each of your 
     </style>
   </head>
 ```
-
 
 #### Dynamic Element Creation
 
