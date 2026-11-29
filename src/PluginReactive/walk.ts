@@ -29,7 +29,7 @@ import {
 } from './directives_branch/_promise.ts'
 import { _as } from './directives_branch/_as.ts'
 
-import { _show } from './directives/_show.ts'
+// import { _show } from  './directives/_show.ts'
 import { _text } from './directives/_text.ts'
 import { _html } from './directives/_html.ts'
 import { _event } from './directives/_event.ts'
@@ -108,7 +108,7 @@ const branchDirs: [string, BranchDirectiveHandler][] = [
   ['#if', _if],
   ['#each', _each],
   ['#as', _as],
-  ['u-show', _show],
+  // ['u-show', _show],
 
   [OP_AWAIT, _promise],
   [OP_GET, _promise],
@@ -127,7 +127,7 @@ const dataWalkDef = makeWalkDefinition({
 })
 
 const containerWalkDef = makeWalkDefinition({
-  '#show': _show,
+  // '#show': _show,
   '()': _effect,
   '?': _attribute,
   '@': _event,
