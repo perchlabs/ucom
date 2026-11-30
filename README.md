@@ -164,6 +164,7 @@ Use reactive data modifiers `save`, `sync`, `calc`.
 ```
 
 ```html
+<!-- Declare and print in one directive -->
 <div $%%count="0"></div>
 <div @click="count++">Increment</div>
 ```
