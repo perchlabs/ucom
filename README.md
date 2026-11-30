@@ -217,7 +217,6 @@ It's easy to add js properties and html attributes to your components using the 
     })
   }
 </script>
-
 ```
 
 ### CSS Custom Properties
@@ -248,43 +247,57 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 
 ### Branch Directives
 
-- `#if`
-  - `#else`
-  - `#else-if`
+- `#if` and (`#else`, `#else-if`)
 - [Promises and Fetch](#promise-and-fetch) (`#await`, `#get`, `#query`, `#post`, `#put`, `#patch`, `#delete`) and (`#then` `#catch`)
 - [#each](#loop-iteration)
-- `#as`
+- [#as](#dynamic-element-creation)
 
 ### Loop Iteration
 
 ```html
-<template #com>
-  <div #each="n in 10" @click="alert(n)" %%n></div>
+<div #each="n in 10" @click="alert(n)" %%n></div>
 
-  <meta $arr="['a', 'b', 'c']">
-  <div #each="c in arr" %%c></div>
-</template>
+<meta $arr="['a', 'b', 'c']">
+<div #each="c in arr" %%c></div>
 ```
 
-### Promise and Fetch
+### Promises and Fetch
 
 `#await`, `#then`, `catch` promise handling with [Svelte-like](https://svelte.dev/docs/svelte/await) syntax.
 
 ```html
-<template #com>
-  <meta
-    $set-promise="() => new Promise(resolve => setTimeout(resolve, 1000))"
-    $p="setPromise()"
-  >
+<meta
+  $set-promise="() => new Promise(resolve => setTimeout(resolve, 1000))"
+  $p="setPromise()"
+>
 
-  <button @click="p = setPromise()">Reset</button>
+<button @click="p = setPromise()">Reset</button>
 
-  <div #await="p">
-    pending
-  </div>
-  <div #then>
-    resolved
-  </div>
+<div #await="p">
+  pending
+</div>
+<div #then>
+  resolved
+</div>
+```
+
+```html
+<!-- #get creates and stores a fetch promise to the default store value -->
+<!-- !! prints raw html from the default store value -->
+<div #get="/content.html" !!></div>
+```
+
+#### Dynamic Element Creation
+
+`#as` allows for a dynamic tag to be defined based upon a store value.
+
+```html
+<dyn-amic name="my-other-component"></dyn-amic>
+
+<template #com="dyn-amic">
+  <param $name>
+
+  <template #as="name"></template>
 </template>
 ```
 
@@ -445,18 +458,4 @@ You may also use a dynamic CSS `@import` within the `style` tag of each of your 
       @import url("/style/test.css");
     </style>
   </head>
-```
-
-#### Dynamic Element Creation
-
-`#as` allows for a dynamic tag to be defined based upon a store value.
-
-```html
-<dyn-amic name="my-other-component"></dyn-amic>
-
-<template #com="dyn-amic">
-  <param $name>
-
-  <template #as="name"></template>
-</template>
 ```
