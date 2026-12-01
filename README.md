@@ -185,7 +185,7 @@ Use reactive data modifiers `save`, `sync`, `calc`.
 
 ### Parameters
 
-It's easy to add js properties and html attributes to your components using the `<param>` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element).
+Add component object properties and html attributes with `<param>` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element).
 
 ```html
 <template #com="my-counter">
