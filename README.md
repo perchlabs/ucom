@@ -206,19 +206,14 @@ Add component object properties and html attributes with `<param>` [void element
 ```html
 <meta
   $count=0
-  ()="console.log(`count: ${count}`)"
+  ()="console.log(`count from template: ${count}`)"
 >
-<div @click="count++">Increment</div>
-```
-
-```html
-<meta $count=0>
 <div @click="count++">Increment</div>
 
 <script>
   export function connectedCallback() {
     this.$effect(() => {
-      console.log(`count: ${this.$data.count}`)
+      console.log(`count from script: ${this.$data.count}`)
     })
   }
 </script>
