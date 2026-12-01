@@ -185,16 +185,20 @@ Use reactive data modifiers `save`, `sync`, `calc`.
 
 ### Parameters
 
-It's easy to add js properties and html attributes to your components using the `param` void element (no closing tag needed).
+It's easy to add js properties and html attributes to your components using the `<param>` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element).
 
 ```html
-<my-counter count="5"></my-counter>
-
 <template #com="my-counter">
   <param $count.int=0>
-
   <button @click="count++"><meta %%count> times</button>
 </template>
+
+<my-counter count="5"></my-counter>
+
+<!-- Use '?' directive to pass reactive arguments (set properties) to elements -->
+<my-counter $count=5 ?count="count"></my-counter>
+<!-- If the property and variable have the same name then it can be shortened -->
+<my-counter $count=5 ?count></my-counter>
 ```
 
 ### Reactive Effect
