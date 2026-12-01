@@ -358,12 +358,14 @@ Components can be imported lazily by adding the `"lazy"` attribute to either a `
 }</script>
 
 <template #com>
+  <source src="widget-component-one.html" lazy>
   <base href="@com/" lazy>
-  <source src="widget-component.html">
-  <source src="second-component.html">
+  <source src="widget-component-two.html">
+  <source src="widget-component-three.html">
 
-  <widget-component></widget-component>
-  <second-component></second-component>
+  <widget-component-one></widget-component-one>
+  <widget-component-two></widget-component-two>
+  <widget-component-two></widget-component-three>
 </template>
 ```
 
