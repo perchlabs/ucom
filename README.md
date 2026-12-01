@@ -419,7 +419,7 @@ The component will be a `.html` file with the same name as the `.ucom` directory
   <!-- Inline calculation -->
   Exponential:
   <div #each="n in 5">
-    <meta %%n=>, <meta %%="n**2">, <meta %%="n**3">
+    <meta %%n>, <meta %%="n**2">, <meta %%="n**3">
   </div>
 
   <!-- Precalculate (saved to the current sub-scope) -->
