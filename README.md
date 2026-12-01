@@ -327,23 +327,6 @@ You can use the `source` tag inside of any component to declaratively import com
 
 You may use an [importmap](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) for component paths.  All paths are resolved with [import.meta.resolve](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta/resolve).
 
-
-```html
-<script type="importmap">{
-  "imports": {
-    "@com/": "/components/"
-  }
-}</script>
-
-<template #com>
-  <source src="@com/widget-component.html">
-  <source src="@com/second-component.html">
-
-  <widget-component></widget-component>
-  <second-component></second-component>
-</template>
-```
-
 Use a `base` element to reduce redundancy.  Settings on `base` are sticky until the next `base`.
 
 ```html
@@ -354,12 +337,14 @@ Use a `base` element to reduce redundancy.  Settings on `base` are sticky until 
 }</script>
 
 <template #com>
+  <source src="@com/widget-component-one.html">
   <base href="@com/">
-  <source src="widget-component.html">
-  <source src="second-component.html">
+  <source src="widget-component-two.html">
+  <source src="widget-component-three.html">
 
-  <widget-component></widget-component>
-  <second-component></second-component>
+  <widget-component-one></widget-component-one>
+  <widget-component-two></widget-component-two>
+  <widget-component-three></widget-component-three>
 </template>
 ```
 
