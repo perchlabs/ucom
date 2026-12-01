@@ -315,7 +315,7 @@ You can use the `source` tag inside of any component to declaratively import com
   <source src="/components/other-component.html">
 
   <header>Content</header>
-  <other-component><other-component>
+  <other-component></other-component>
 </template>
 ```
 
