@@ -180,6 +180,11 @@ Use reactive data modifiers `save`, `sync`, `calc`.
 ```
 
 ```html
+<!-- Assign to default Symbol.  Print default Symbol -->
+<div $="'<div>hello</div>'" !!></div>
+```
+
+```html
 <div !!="'<div>hello</div>'"></div>
 ```
 
