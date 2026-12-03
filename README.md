@@ -126,7 +126,7 @@ If normal directives are used on a `<meta>` [void element](https://developer.moz
 <!-- Print var2 -->
 <div %%var2></div>
 <!-- Print dynamic expression -->
-<div %%="`var1 + var2`"></div>
+<div %%="var1 + var2"></div>
 
 <div @click="var1++">Increment var1</div>
 <div @click="() => var2++">Increment var2</div>
