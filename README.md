@@ -80,13 +80,13 @@ Element IDs are sandboxed via shadow dom.
 
 | Symbol | Description |
 | ------ | ----------- |
-| [$](#reactive-data) | reactive data |
-| [@](#event-handler) | event handler |
-| [%%](#print-clean-text)<br>[$%%](#print-clean-text) | text (clean text) |
-| [!!](#print-raw-html)<br>[$!!](#print-raw-html) | html (unescaped HTML) |
-| [--](#css-custom-properties)<br>[$--](#css-custom-properties) | [CSS Custom Property](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) |
-| [?](#parameters) | parameter (offers special case ?class and ?style) |
-| [()](#reactive-effect) | effect runner |
+| [`$`](#reactive-data) | reactive data |
+| [`@`](#event-handler) | event handler |
+| [`%%`](#print-clean-text)<br>[$%%](#print-clean-text) | text (clean text) |
+| [`!!`](#print-raw-html)<br>[$!!](#print-raw-html) | html (unescaped HTML) |
+| [`--`](#css-custom-properties)<br>[$--](#css-custom-properties) | [CSS Custom Property](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) |
+| [`?`](#parameters) | parameter (offers special case ?class and ?style) |
+| [`()`](#reactive-effect) | effect runner |
 
 ### Essential Examples:
 
