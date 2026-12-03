@@ -109,8 +109,8 @@ If normal directives are used on a `<meta>` [void element](https://developer.moz
 ### Event Handler
 
 ```html
-<div @click="alert('here')">
-<div @click="() => alert('there')">
+<div @click="alert('here')">here</div>
+<div @click="() => alert('there')">there</div>
 ```
 
 ### Reactive Data
