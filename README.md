@@ -116,21 +116,20 @@ If normal directives are used on a `<meta>` [void element](https://developer.moz
 ### Reactive Data
 
 ```html
-<div $count=0 @click="alert(count)"></div>
-```
-
-```html
 <meta
   $var1=5
   $var2=2
 >
 
 <!-- Print var1 -->
-<div %%var1>
+<meta %%var1><br>
 <!-- Print var2 -->
-<div %%var2>
+<div %%var2></div>
 <!-- Print dynamic expression -->
-<div %%="`var1 + var2`">
+<div %%="`var1 + var2`"></div>
+
+<div @click="var1++">Increment var1</div>
+<div @click="() => var2++">Increment var2</div>
 ```
 
 Use reactive data modifiers `save`, `sync`, `calc`.
