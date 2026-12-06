@@ -285,6 +285,10 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 </div>
 ```
 
+`#get`, `#query`, `#post`, `#put`, `#patch`, `#delete` fetch directives can be used as the promise initiator.  The return value will be the unnamed default store value.  The `!!` raw html directive can be used to print it.
+
+**Note**: More features such as OOP (out-of-band) html fragment placement, and event handling initiators will be coming later.  For the moment this is merely a proof of concept that Svelte-like and HTMX-like syntax can coexist by using unnamed default store values.
+
 ```html
 <!-- #get creates and stores a fetch promise to the default store value -->
 <!-- !! prints raw html from the default store value -->
