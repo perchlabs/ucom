@@ -24,8 +24,8 @@ Ucom (Utterly Unified Components) is a buildless declarative custom-element fram
 -
 
 ## Constraints and compatibility
-<!-- Browser support, runtime size, dependencies, API stability, or other constraints. -->
--
+- Requires latest `esbuild` and `typescript` installed globally.
+- Ucom is unversioned.  Any changes can be proposed without consideration of breaking backwards compatibility.
 
 ## Decisions
 <!-- Record decisions with dates and brief rationale. -->
