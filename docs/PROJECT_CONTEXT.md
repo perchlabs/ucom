@@ -1,15 +1,19 @@
 # Project context
 
 ## Overview
-Ucom (Utterly Unified Components) is described in the README as a buildless declarative custom-element framework.
+Ucom (Utterly Unified Components) is a buildless declarative custom-element framework for internal and ethusiast projects using evergreen browsers.
 
 ## Goals
-<!-- What should Ucom make easier for users? -->
--
+- Ucom should allow developers to create web applications without build step
+- Ucom should provide developers with the latest javascript and DOM features.
+- Ucom distributable file should be tiny.
 
 ## Intended users and use cases
-<!-- Who uses Ucom, and what are their primary use cases? -->
--
+- Developers making personal projects
+- Internal pages
+- Websites that don't require supporting ancient browsers. (i.e. small amounts of unsupported users is not important)
+- Being able to hack on live script without a need to redeploy (due to the components not requiring a build step)
+- As a superior alternative to Jquery, Alpine.js, petite-vue and HTMX.
 
 ## Design principles
 <!-- Add confirmed principles; avoid recording assumptions as decisions. -->

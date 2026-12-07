@@ -10,11 +10,14 @@
 - Preserve the project's browser-facing and buildless usage unless a change explicitly targets it.
 - Treat `src/` as the TypeScript source tree. Check `build.sh` before changing build behavior.
 - Do not assume files in `dist/` are disposable build artifacts. Check how they are used before modifying or regenerating them.
+- Treat `dist/ucom.js` as the sole build artifact of this project.
+- Treat `dist/components` as components that implement the framework that this project has created.
+- Directory components with bundled files use `.ucom` and single-file components use `.html`.
 - Follow the strict TypeScript settings in `tsconfig.json`.
-- Avoid adding dependencies or introducing a build step without discussing the trade-offs.
+- Do not add NPM dependencies of any type.  Do not use a package.json file.  This is not a Node.js project.
 
 ## Validation
-- Check the available build and development commands in `build.sh` and `README.md`.
+- Build this project using `build.sh` without any parameters.
 - Run relevant validation when possible and report commands that could not be run.
 - For behavior changes, describe how the change can be manually or automatically verified.
 

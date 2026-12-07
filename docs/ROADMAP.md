@@ -3,20 +3,18 @@
 This document tracks candidate work. Items are not commitments until prioritized with the project owner.
 
 ## Now
-<!-- Highest-priority work currently agreed upon. -->
--
+- Finish experimental `#each` directive that allows to object keys in order to prevent rerendering when the underlying collection is modified.  (i.e. Vue and Svelte do.)
+- Add reactive variable change piping directives to allow for OOB (out-of-band) HTML modifications (i.e. what HTMX does)
+- Allow for mutated HTML to properly notify its Context and to possibly replace it if necessary.
 
 ## Next
-<!-- Likely follow-up work; order may change. -->
--
+- TODO
 
 ## Later
-<!-- Ideas that need more discussion or validation. -->
--
+- TODO
 
 ## Completed
-<!-- Add completed work with links to the relevant PRs or releases. -->
--
+- Finish experimental (and currently inactive) `#each` directive located at `src/PluginReactive/directives_branch/_each_experimental.ts`
 
 ## Candidate item template
 - **Title:**
