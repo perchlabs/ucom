@@ -189,7 +189,7 @@ Use reactive data modifiers `save`, `sync`, `calc`.
 
 ### Parameters
 
-Add component object properties and html attributes with `<param>` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element).
+Add component object properties and html attributes with `<param>` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element) using the normal `$` operator.  Modifiers `int` and `bool` can be used to cast the incoming value.
 
 ```html
 <template #com="my-counter">
