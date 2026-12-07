@@ -28,16 +28,16 @@ import {
   createDirectiveDefinition,
 } from '../../directive.ts'
 
-export const OP_AWAIT = '#await'
-const OP_THEN = '#then'
-const OP_CATCH = '#catch'
+export const OP_AWAIT = '*await'
+const OP_THEN = '*then'
+const OP_CATCH = '*catch'
 
-export const OP_GET = '#get'
-export const OP_QUERY = '#query'
-export const OP_POST = '#post'
-export const OP_PUT = '#put'
-export const OP_PATCH = '#patch'
-export const OP_DELETE = '#delete'
+export const OP_GET = '*get'
+export const OP_QUERY = '*query'
+export const OP_POST = '*post'
+export const OP_PUT = '*put'
+export const OP_PATCH = '*patch'
+export const OP_DELETE = '*delete'
 type FetchOp = typeof OP_GET | typeof OP_QUERY | typeof OP_POST | typeof OP_PUT | typeof OP_PATCH | typeof OP_DELETE
 
 const FETCH_GET = 'get'
@@ -161,7 +161,7 @@ export const _promise: BranchDirectiveHandler = (
   const hasResultBlock = !!(blkSpecs[THEN] || blkSpecs[CATCH])
   if (!isAwaitOp && !hasResultBlock) {
     // FIXME: Remove the '!' that is eating the undefined below
-    blkSpecs[THEN] = [elRoot, createDirectiveDefinition('#then', '')!]
+    blkSpecs[THEN] = [elRoot, createDirectiveDefinition('*then', '')!]
     elRoot.setAttribute('!!', '')
   }
   const hasSeparatePromiseBlock = elRoot !== blkSpecs[THEN]?.[0] && elRoot !== blkSpecs[CATCH]?.[0]

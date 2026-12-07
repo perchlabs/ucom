@@ -8,8 +8,11 @@ DST_DIR="$ROOT_DIR/dist"
 TOOL="${TOOL:-esbuild}"
 PORT="${PORT:-8000}"
 
-SRC_FILE="$SRC_DIR/ucom.ts"
-DST_FILE="$DST_DIR/ucom.js"
+# Reset SIGTERM to prevent an infinite loop, then kill the entire process group.
+trap "trap - SIGTERM && kill -- -$$" SIGINT SIGTERM EXIT
+
+SRC_FILE="$SRC_DIR/starcom.ts"
+DST_FILE="$DST_DIR/starcom.js"
 cd "$DST_DIR"
 
 if [ ! -f "$SRC_FILE" ]; then
@@ -18,6 +21,8 @@ if [ ! -f "$SRC_FILE" ]; then
 fi
 
 if [[ -n "$DEV_MODE" ]]; then
+  trap "trap - SIGTERM && kill -- -$$" SIGINT SIGTERM EXIT
+
   declare -A list=(
     [busybox]="busybox httpd -f -p ${PORT}"
     [caddy]="file-server --listen :${PORT} --browse"
@@ -38,8 +43,10 @@ if [[ -n "$DEV_MODE" ]]; then
 
   echo "Hosting content on port $PORT"
   bash -c "$HTTPD > /dev/null 2>&1" &
-  HTTPD_PID=$!
-  trap "kill $HTTPD_PID 2>/dev/null" EXIT
+
+  # eval "$HTTPD > /dev/null 2>&1" &
+  # HTTPD_PID=$!
+  # trap "kill "$HTTPD_PID; exit 1" 2>/dev/null" EXIT
 fi
 
 case "$TOOL" in
@@ -75,4 +82,5 @@ rolldown)
 esac
 
 # Run Builder utility
-bash -c "$BUILDER"
+# bash -c "$BUILDER"
+eval "$BUILDER"

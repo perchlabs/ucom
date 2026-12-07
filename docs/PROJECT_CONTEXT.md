@@ -1,12 +1,12 @@
 # Project context
 
 ## Overview
-Ucom (Utterly Unified Components) is a buildless declarative custom-element framework for internal and ethusiast projects using evergreen browsers.
+Starcom (Utterly Unified Components) is a buildless declarative custom-element framework for internal and ethusiast projects using evergreen browsers.
 
 ## Goals
-- Ucom should allow developers to create web applications without build step
-- Ucom should provide developers with the latest javascript and DOM features.
-- Ucom distributable file should be tiny.
+- Starcom should allow developers to create web applications without build step
+- Starcom should provide developers with the latest javascript and DOM features.
+- Starcom distributable file should be tiny.
 
 ## Intended users and use cases
 - Developers making personal projects
@@ -25,7 +25,7 @@ Ucom (Utterly Unified Components) is a buildless declarative custom-element fram
 
 ## Constraints and compatibility
 - Requires latest `esbuild` and `typescript` installed globally.
-- Ucom is unversioned.  Any changes can be proposed without consideration of breaking backwards compatibility.
+- Starcom is unversioned.  Any changes can be proposed without consideration of breaking backwards compatibility.
 
 ## Decisions
 <!-- Record decisions with dates and brief rationale. -->

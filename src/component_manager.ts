@@ -43,7 +43,7 @@ import {
 import { getDirectives } from './directive.ts'
 import plugMan from './plugin_manager.ts'
 
-const AUTO_NAME_PREFIX = 'ucom'
+const AUTO_NAME_PREFIX = 'starcom'
 
 export default (pluginsRaw: Plugin[]) => {
   const plugins = plugMan(pluginsRaw)

@@ -19,11 +19,11 @@ export const _as: BranchDirectiveHandler = (
 ) => {
   const {man} = ctx
   if (!exp) {
-    console.warn(`[#as] empty expression`)
+    console.warn(`[*as] empty expression`)
     return
   }
   if (!isTemplateElement(el)) {
-    console.warn(`[#as] not a template`)
+    console.warn(`[*as] not a template`)
     return
   }
 

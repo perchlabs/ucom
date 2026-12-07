@@ -169,9 +169,9 @@ export type QueryableRoot = Document | DocumentFragment | Element
 // CONSTANTS
 //////////////////////////
 
-export const SYS_CODE = '#com'
+export const SYS_CODE = '*com'
 export const FILE_POSTFIX = '.html'
-export const DIR_POSTFIX = '.ucom'
+export const DIR_POSTFIX = '.starcom'
 
 export const CONSTRUCTOR = 'constructor'
 export const ATTRIBUTE_CHANGED = 'attributeChangedCallback'

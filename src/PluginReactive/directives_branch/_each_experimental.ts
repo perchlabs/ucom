@@ -29,7 +29,7 @@ export const _each: BranchDirectiveHandler = (
 
   const inMatch = exp.match(forAliasRE)
   if (!inMatch) {
-    console.warn(`[#each] invalid expression: ${exp}`)
+    console.warn(`[*each] invalid expression: ${exp}`)
     return
   }
 
@@ -61,7 +61,7 @@ export const _each: BranchDirectiveHandler = (
 
   let [parent, anchor] = parentAndAnchor(el, dir)
   if (!parent) {
-    console.warn('[#each] no parent')
+    console.warn('[*each] no parent')
     return
   }
 
@@ -180,7 +180,7 @@ export const _each: BranchDirectiveHandler = (
       // Update parent in case of document fragment.
       parent = contextableParent(anchor)!
   if (!parent) {
-    console.log('warn #each no parent')
+    console.log('warn *each no parent')
     return
   }
 

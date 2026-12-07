@@ -105,9 +105,9 @@ const makeWalkDefinition = (map: HandlerMap): WalkDefinition => [
 
 // These directives must match exact string
 const branchDirs: [string, BranchDirectiveHandler][] = [
-  ['#if', _if],
-  ['#each', _each],
-  ['#as', _as],
+  ['*if', _if],
+  ['*each', _each],
+  ['*as', _as],
   // ['u-show', _show],
 
   [OP_AWAIT, _promise],

@@ -1,7 +1,7 @@
 
-# Ucom - Utterly Unified Components.
+# Starcom - Shadow Template Augmented Reactive Components
 
-Ucom is a buildless declarative [custom element](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements) framework.
+Starcom is a buildless declarative [custom element](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements) framework.
 
 - `21.2k` minified
 - `9.3k` gzipped
@@ -11,15 +11,15 @@ Ucom is a buildless declarative [custom element](https://developer.mozilla.org/e
 ### Installation
 
 ```html
-<script src="/js/ucom.js" type="module"></script>
+<script src="/js/starcom.js" type="module"></script>
 ```
 
 ### Declare Components
 
-Create a template with a `#com` attribute. It will be registered as a custom element using shadow dom.  You can then use that element normally anywhere on your page.
+Create a template with a `*com` attribute. It will be registered as a custom element using shadow dom.  You can then use that element normally anywhere on your page.
 
 ```html
-<template #com="my-component">
+<template *com="my-component">
   This is a component.
 </template>
 
@@ -30,7 +30,7 @@ Create a template with a `#com` attribute. It will be registered as a custom ele
 For the event lifecycle use the element callbacks `attributeChangedCallback`, `connectedCallback`, `disconnectedCallback`.
 
 ```html
-<template #com="my-component">
+<template *com="my-component">
   <script>
     // This function will be merged into the custom element prototype.
     export function connectedCallback() {
@@ -48,10 +48,10 @@ For the event lifecycle use the element callbacks `attributeChangedCallback`, `c
 
 ### App
 
-Create an immediately executed component app with an empty `#com` attribute.
+Create an immediately executed component app with an empty `*com` attribute.
 
 ```html
-<template #com>
+<template *com>
   <script>alert('popup component')</script>
 </template>
 ```
@@ -61,7 +61,7 @@ Create an immediately executed component app with an empty `#com` attribute.
 Element IDs are sandboxed via shadow dom.
 
 ```html
-<template #com>
+<template *com>
   <header id="header">Stylized Component</header>
   <main>Component Body</main>
 
@@ -192,7 +192,7 @@ Use reactive data modifiers `save`, `sync`, `calc`.
 Add component object properties and html attributes with `<param>` [void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element) using the normal `$` operator.  Modifiers `int` and `bool` can be used to cast the incoming value.
 
 ```html
-<template #com="my-counter">
+<template *com="my-counter">
   <param $count.int=0>
   <button @click="count++"><meta %%count> times</button>
 </template>
@@ -231,7 +231,7 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 <my-color></my-color>
 <my-color color="purple"></my-color>
 
-<template #com="my-color">
+<template *com="my-color">
   <!-- Create element attribute and property defaulting to green. -->
   <param $color="'green'">
   <!-- Have the CSS custom property track the element attribute -->
@@ -251,23 +251,23 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 
 ### Branch Directives
 
-- `#if` and (`#else`, `#else-if`)
-- [Promises and Fetch](#promise-and-fetch) (`#await`, `#get`, `#query`, `#post`, `#put`, `#patch`, `#delete`) and (`#then` `#catch`)
-- [#each](#loop-iteration)
-- [#as](#dynamic-element-creation)
+- `*if` and (`*else`, `*else-if`)
+- [Promises and Fetch](#promise-and-fetch) (`*await`, `*get`, `*query`, `*post`, `*put`, `*patch`, `*delete`) and (`*then` `*catch`)
+- [*each](#loop-iteration)
+- [*as](#dynamic-element-creation)
 
 ### Loop Iteration
 
 ```html
-<div #each="n in 10" @click="alert(n)" %%n></div>
+<div *each="n in 10" @click="alert(n)" %%n></div>
 
 <meta $arr="['a', 'b', 'c']">
-<div #each="c in arr" %%c></div>
+<div *each="c in arr" %%c></div>
 ```
 
 ### Promises and Fetch
 
-`#await`, `#then`, `catch` promise handling with [Svelte-like](https://svelte.dev/docs/svelte/await) syntax.
+`*await`, `*then`, `catch` promise handling with [Svelte-like](https://svelte.dev/docs/svelte/await) syntax.
 
 ```html
 <meta
@@ -277,35 +277,35 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 
 <button @click="p = setPromise()">Reset</button>
 
-<div #await="p">
+<div *await="p">
   pending
 </div>
-<div #then>
+<div *then>
   resolved
 </div>
 ```
 
-`#get`, `#query`, `#post`, `#put`, `#patch`, `#delete` fetch directives can be used as the promise initiator.  The return value will be the unnamed default store value.  The `!!` raw html directive can be used to print it.
+`*get`, `*query`, `*post`, `*put`, `*patch`, `*delete` fetch directives can be used as the promise initiator.  The return value will be the unnamed default store value.  The `!!` raw html directive can be used to print it.
 
 **Note**: More features such as OOP (out-of-band) html fragment placement, and event handling initiators will be coming later.  For the moment this is merely a proof of concept that Svelte-like and HTMX-like syntax can coexist by using unnamed default store values.
 
 ```html
-<!-- #get creates and stores a fetch promise to the default store value -->
+<!-- *get creates and stores a fetch promise to the default store value -->
 <!-- !! prints raw html from the default store value -->
-<div #get="/content.html" !!></div>
+<div *get="/content.html" !!></div>
 ```
 
 #### Dynamic Element Creation
 
-`#as` allows for a dynamic tag to be defined based upon a store value.
+`*as` allows for a dynamic tag to be defined based upon a store value.
 
 ```html
 <dyn-amic name="my-other-component"></dyn-amic>
 
-<template #com="dyn-amic">
+<template *com="dyn-amic">
   <param $name>
 
-  <template #as="name"></template>
+  <template *as="name"></template>
 </template>
 ```
 
@@ -314,7 +314,7 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 You can use the `source` tag inside of any component to declaratively import component dependencies.
 
 ```html
-<template #com="my-component">
+<template *com="my-component">
   <source src="/components/other-component.html">
 
   <header>Content</header>
@@ -339,7 +339,7 @@ Use a `base` element to reduce redundancy.  Settings on `base` are sticky until 
   }
 }</script>
 
-<template #com>
+<template *com>
   <source src="@com/widget-component-one.html">
   <base href="@com/">
   <source src="widget-component-two.html">
@@ -360,7 +360,7 @@ Components can be imported lazily by adding the `"lazy"` attribute to either a `
   }
 }</script>
 
-<template #com>
+<template *com>
   <source src="widget-component-one.html" lazy>
   <base href="@com/" lazy>
   <source src="widget-component-two.html">
@@ -374,18 +374,18 @@ Components can be imported lazily by adding the `"lazy"` attribute to either a `
 
 ### Importing Components As Directory
 
-Components can be specified as directory by using suffix `.ucom`.  This is useful for bundling libraries, themes and data files into an easily redistributable component.
+Components can be specified as directory by using suffix `.starcom`.  This is useful for bundling libraries, themes and data files into an easily redistributable component.
 
 ```html
-<template #com>
-  <!-- To specify a component directory end with .ucom -->
-  <source src="/components/complex-component.ucom">
+<template *com>
+  <!-- To specify a component directory end with .starcom -->
+  <source src="/components/complex-component.starcom">
 </template>
 ```
 
-The component will be a `.html` file with the same name as the `.ucom` directory.
+The component will be a `.html` file with the same name as the `.starcom` directory.
 ```
-@com/complex-component.ucom/
+@com/complex-component.starcom/
 +-- complex-component.html
 +-- important_library.js
 +-- data_theme.css
@@ -393,7 +393,7 @@ The component will be a `.html` file with the same name as the `.ucom` directory
 ```
 
 ```html
-<!-- /components/complex-component.ucom/complex-component.html -->
+<!-- /components/complex-component.starcom/complex-component.html -->
 
 <header>This component does a lot of complicated things.</header>
 <main></main>
@@ -418,17 +418,17 @@ The component will be a `.html` file with the same name as the `.ucom` directory
 ### Advanced Examples
 
 ```html
-<template #com>
+<template *com>
   <!-- Inline calculation -->
   Exponential:
-  <div #each="n in 5">
+  <div *each="n in 5">
     <meta %%n>, <meta %%="n**2">, <meta %%="n**3">
   </div>
 
   <!-- Precalculate (saved to the current sub-scope) -->
   Exponential:
   <div
-    #each="n in 5"
+    *each="n in 5"
     $n1="n**1"
     $n2="n**2"
     $n3="n**3"
@@ -440,16 +440,16 @@ The component will be a `.html` file with the same name as the `.ucom` directory
 
 ### Advanced Theming
 
-You can "pierce" the shadow dom of a component with themes by adding the `#com` attribute to the `style` or `link` element.  Ucom will add this styling to all custom elements by adding it to its `adoptedStyleSheets`.
+You can "pierce" the shadow dom of a component with themes by adding the `*com` attribute to the `style` or `link` element.  Starcom will add this styling to all custom elements by adding it to its `adoptedStyleSheets`.
 
 You may also use a dynamic CSS `@import` within the `style` tag of each of your components.
 
 ```html
 <!DOCTYPE html>
   <head>
-    <!-- #com on a link or style will cause it to be attached to all components "piercing" it. -->
-    <link #com rel="stylesheet" href="/style/bootstrap-5.3.2.min.css">
-    <style #com>
+    <!-- *com on a link or style will cause it to be attached to all components "piercing" it. -->
+    <link *com rel="stylesheet" href="/style/bootstrap-5.3.2.min.css">
+    <style *com>
       @import url("/style/test.css");
     </style>
   </head>

@@ -20,7 +20,7 @@ export const _each: BranchDirectiveHandler = (
 
   const inMatch = exp.match(forAliasRE)
   if (!inMatch) {
-    console.warn(`[#each] expression: ${exp}`)
+    console.warn(`[*each] expression: ${exp}`)
     return
   }
 
@@ -130,7 +130,7 @@ export const _each: BranchDirectiveHandler = (
 
       ctxs.forEach(ctx => ctx.mount(parent!, anchor))
     } catch (e) {
-      console.error('[#each] ', e)
+      console.error('[*each] ', e)
     }
   })
 

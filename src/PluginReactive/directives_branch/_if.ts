@@ -24,8 +24,8 @@ export const _if: BranchDirectiveHandler = (
   while (elseEl = nextWalkable(el)) {
     elseExp = null
     if (
-      pullAttr(elseEl, '#else') === '' ||
-      (elseExp = pullAttr(elseEl, '#else-if'))
+      pullAttr(elseEl, '*else') === '' ||
+      (elseExp = pullAttr(elseEl, '*else-if'))
     ) {
       elseEl.remove()
       branches.push([elseEl, elseExp])
