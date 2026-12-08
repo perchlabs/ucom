@@ -130,8 +130,9 @@ const fetchTemplate = async (path: string): Promise<HTMLTemplateElement> => {
   return tpl
 }
 
-const throwFetchError = (path: string, reason: string) =>
-  new Error(`Component '${path}', ${reason}`)
+const throwFetchError = (path: string, reason: string): never => {
+  throw new Error(`Component '${path}', ${reason}`)
+}
 
 const defineComponent = async (man: ComponentManager, plugins: PluginManager, def: ComponentDef) => {
   const {name, tpl} = def
