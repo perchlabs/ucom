@@ -24,7 +24,7 @@ Starcom (Utterly Unified Components) is a buildless declarative custom-element f
 -
 
 ## Constraints and compatibility
-- Requires latest `esbuild` and `typescript` installed globally.
+- Requires latest `esbuild` and `typescript` installed globally. See [AGENT_NOTES.md](AGENT_NOTES.md).
 - Starcom is unversioned.  Any changes can be proposed without consideration of breaking backwards compatibility.
 
 ## Decisions
