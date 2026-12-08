@@ -1,7 +1,7 @@
 # Project context
 
 ## Overview
-Starcom (Utterly Unified Components) is a buildless declarative custom-element framework for internal and ethusiast projects using evergreen browsers.
+Starcom (Shadow Template Augmented Reactive Components) is a buildless declarative custom-element framework for internal and ethusiast projects using evergreen browsers.
 
 ## Goals
 - Starcom should allow developers to create web applications without build step
