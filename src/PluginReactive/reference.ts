@@ -60,3 +60,5 @@ export const TEXT_MOD_APPEND = 'append'
 export const TEXT_MOD_PREPEND = 'prepend'
 
 export const STORE_DEFAULT_INDEX = Symbol()
+// Local receiver registry for pipe directives.  See registry.ts.
+export const STORE_PIPE_INDEX = Symbol()

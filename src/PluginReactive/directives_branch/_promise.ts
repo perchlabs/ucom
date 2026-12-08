@@ -88,6 +88,8 @@ const filters: Filters = {
   [THEN]: makeDirectiveFilter([OP_THEN]),
   [CATCH]: makeDirectiveFilter([OP_CATCH]),
 }
+const rePipe = /^\|(%%|!!)/
+
 const isValidFetchType = (key: string): key is keyof typeof fetchMap =>
   key in fetchMap
 
@@ -162,7 +164,10 @@ export const _promise: BranchDirectiveHandler = (
   if (!isAwaitOp && !hasResultBlock) {
     // FIXME: Remove the '!' that is eating the undefined below
     blkSpecs[THEN] = [elRoot, createDirectiveDefinition('*then', '')!]
-    elRoot.setAttribute('!!', '')
+    // A piped result is printed by its receiver instead.  (The response body can only be read once.)
+    if (!getDirectives(elRoot, rePipe).length) {
+      elRoot.setAttribute('!!', '')
+    }
   }
   const hasSeparatePromiseBlock = elRoot !== blkSpecs[THEN]?.[0] && elRoot !== blkSpecs[CATCH]?.[0]
 

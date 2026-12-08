@@ -41,6 +41,8 @@ import { _data_cssprop } from './directives/_data_cssprop.ts'
 import { _data_text } from './directives/_data_text.ts'
 import { _data_html } from './directives/_data_html.ts'
 import { _effect } from './directives/_effect.ts'
+import { _receiver } from './directives/_receiver.ts'
+import { _pipe, OP_PIPE_TEXT, OP_PIPE_HTML } from './directives/_pipe.ts'
 
 type HandlerMap = Record<string, DirectiveHandler>
 type WalkDefinition = [RegExp, HandlerMap]
@@ -60,6 +62,7 @@ export const walk = (ctx: Context, el: Element): WalkableReturn => {
         return handler(ctx, el, def)
       }
     }
+    _receiver(ctx, el)
     walkDef = containerWalkDef
   } else {
     walkDef = voidMetaWalkDef
@@ -133,6 +136,8 @@ const containerWalkDef = makeWalkDefinition({
   '--': _cssprop,
   '%%': _text,
   '!!': _html,
+  [OP_PIPE_TEXT]: _pipe,
+  [OP_PIPE_HTML]: _pipe,
 })
 
 const voidMetaWalkDef = makeWalkDefinition({
@@ -140,4 +145,6 @@ const voidMetaWalkDef = makeWalkDefinition({
   '--': _cssprop,
   '%%': _text,
   '!!': _html,
+  [OP_PIPE_TEXT]: _pipe,
+  [OP_PIPE_HTML]: _pipe,
 })

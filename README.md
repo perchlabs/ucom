@@ -87,6 +87,8 @@ Element IDs are sandboxed via shadow dom.
 | [`--`](#css-custom-properties)<br>[`$--`](#css-custom-properties) | [CSS Custom Property](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) |
 | [`?`](#parameters) | parameter (offers special case ?class and ?style) |
 | [`()`](#reactive-effect) | effect runner |
+| [`#`](#piping)<br>[`##`](#piping) | receiver (local / global) |
+| [`\|%%`](#piping)<br>[`\|!!`](#piping) | pipe text / html to a receiver |
 
 ### Essential Examples
 
@@ -248,6 +250,39 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
   </style>
 </template>
 ```
+
+### Piping
+
+**Experimental.** Pipe a value to a receiver element elsewhere, including inside other components.
+
+Declare a receiver with `#name` (local to the component) or `##name` (global to the page).  The name also becomes the element `id`.  Send to it with `|%%` (text) or `|!!` (html), using `#name` or `##name` as the value.
+
+```html
+<meta $count=0>
+<button @click="count++">Increment</button>
+
+<!-- Pipe the text of count to the local receiver -->
+<meta |%%count="#count-box">
+<span #count-box></span>
+
+<!-- Use .append or .prepend instead of replacing the content -->
+<meta $line.calc="() => `<li>${count}</li>`" |!!line.append="#log">
+<ul #log></ul>
+```
+
+Global receivers can be reached from any component.  An unnamed pipe sends the default store value, so a fetch result can be placed out-of-band.
+
+```html
+<div *get="/cart.html" |!!="##cart"></div>
+
+<cart-panel></cart-panel>
+
+<template *com="cart-panel">
+  <div ##cart></div>
+</template>
+```
+
+A receiver that appears later (or reappears with `*if`) receives the latest value.  If several receivers share a name, the newest one receives.
 
 ### Branch Directives
 

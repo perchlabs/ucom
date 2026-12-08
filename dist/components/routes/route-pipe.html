@@ -1,0 +1,44 @@
+<meta
+  $count=0
+  $show=true
+  $log-line.calc="() => `<li>count is ${count}</li>`"
+  $notice="'<b>Nothing yet</b>'"
+>
+
+<button @click="count++">Increment</button>
+<button @click="show = !show">Toggle late receiver</button>
+<button @click="notice = `<i>Sent at ${new Date().toLocaleTimeString()}</i>`">Send global notice</button>
+
+<h4>Local text pipe</h4>
+<meta |%%count="#count-box">
+Count: <span #count-box></span>
+
+<h4>Local HTML pipe with append</h4>
+<meta |!!log-line.append="#log">
+<ul #log></ul>
+
+<h4>Receiver that comes and goes</h4>
+<!-- Receives the latest value whenever it reappears. -->
+<meta |%%count="#late">
+<div *if="show">Late: <span #late></span></div>
+
+<h4>Global pipes into another component</h4>
+<meta |!!notice="##pipe-notice">
+<!-- A fetch result piped out of band.  Nothing is printed here. -->
+<div *get="/content.html" |!!="##pipe-fetched"></div>
+
+<pipe-target></pipe-target>
+
+<template *com="pipe-target">
+  <div>Notice: <span ##pipe-notice></span></div>
+  <div>Fetched: <div ##pipe-fetched></div></div>
+
+  <style>
+    :host {
+      display: block;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      border: 1px dashed gray;
+    }
+  </style>
+</template>
