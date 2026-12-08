@@ -24,7 +24,7 @@ Create a template with a `*com` attribute. It will be registered as a custom ele
 </template>
 
 <!-- Use the custom element normally anywhere, even from within another framework. -->
-<my-component><my-component>
+<my-component></my-component>
 ```
 
 For the event lifecycle use the element callbacks `attributeChangedCallback`, `connectedCallback`, `disconnectedCallback`.
@@ -88,7 +88,7 @@ Element IDs are sandboxed via shadow dom.
 | [`?`](#parameters) | parameter (offers special case ?class and ?style) |
 | [`()`](#reactive-effect) | effect runner |
 
-### Essential Examples:
+### Essential Examples
 
 ```html
 <!-- Declare count to zero, prints count, increments count on click -->
@@ -145,10 +145,10 @@ Use reactive data modifiers `save`, `sync`, `calc`.
 <!-- Normal store counter -->
 <button @click="normal++"><meta %%normal> times</button>
 
-<!-- Changes will be syncronized across all elements of the same name. -->
+<!-- Changes will be synchronized across all elements of the same name. -->
 <button @click="share++"><meta %%share> times</button>
 
-<!-- Will be both syncronized and persisted across all instances of this web component. -->
+<!-- Will be both synchronized and persisted across all instances of this web component. -->
 <button @click="persist++" %%="`${persist} times`"></button>
 
 <div>You have clicked a total of <meta %%total> times</div>
@@ -252,7 +252,7 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 ### Branch Directives
 
 - `*if` and (`*else`, `*else-if`)
-- [Promises and Fetch](#promise-and-fetch) (`*await`, `*get`, `*query`, `*post`, `*put`, `*patch`, `*delete`) and (`*then` `*catch`)
+- [Promises and Fetch](#promises-and-fetch) (`*await`, `*get`, `*query`, `*post`, `*put`, `*patch`, `*delete`) and (`*then` `*catch`)
 - [*each](#loop-iteration)
 - [*as](#dynamic-element-creation)
 
@@ -267,7 +267,7 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 
 ### Promises and Fetch
 
-`*await`, `*then`, `catch` promise handling with [Svelte-like](https://svelte.dev/docs/svelte/await) syntax.
+`*await`, `*then`, `*catch` promise handling with [Svelte-like](https://svelte.dev/docs/svelte/await) syntax.
 
 ```html
 <meta
@@ -287,7 +287,7 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 
 `*get`, `*query`, `*post`, `*put`, `*patch`, `*delete` fetch directives can be used as the promise initiator.  The return value will be the unnamed default store value.  The `!!` raw html directive can be used to print it.
 
-**Note**: More features such as OOP (out-of-band) html fragment placement, and event handling initiators will be coming later.  For the moment this is merely a proof of concept that Svelte-like and HTMX-like syntax can coexist by using unnamed default store values.
+**Note**: More features such as OOB (out-of-band) html fragment placement, and event handling initiators will be coming later.  For the moment this is merely a proof of concept that Svelte-like and HTMX-like syntax can coexist by using unnamed default store values.
 
 ```html
 <!-- *get creates and stores a fetch promise to the default store value -->
@@ -368,7 +368,7 @@ Components can be imported lazily by adding the `"lazy"` attribute to either a `
 
   <widget-component-one></widget-component-one>
   <widget-component-two></widget-component-two>
-  <widget-component-two></widget-component-three>
+  <widget-component-three></widget-component-three>
 </template>
 ```
 
@@ -446,6 +446,7 @@ You may also use a dynamic CSS `@import` within the `style` tag of each of your 
 
 ```html
 <!DOCTYPE html>
+<html>
   <head>
     <!-- *com on a link or style will cause it to be attached to all components "piercing" it. -->
     <link *com rel="stylesheet" href="/style/bootstrap-5.3.2.min.css">
@@ -453,4 +454,5 @@ You may also use a dynamic CSS `@import` within the `style` tag of each of your 
       @import url("/style/test.css");
     </style>
   </head>
+</html>
 ```
