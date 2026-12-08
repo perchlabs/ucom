@@ -251,10 +251,23 @@ It's possible to bridge the gap between JS and CSS using `--` and `$--` directiv
 
 ### Branch Directives
 
-- `*if` and (`*else`, `*else-if`)
+- [*if](#conditionals) and (`*else`, `*else-if`)
 - [Promises and Fetch](#promises-and-fetch) (`*await`, `*get`, `*query`, `*post`, `*put`, `*patch`, `*delete`) and (`*then` `*catch`)
 - [*each](#loop-iteration)
 - [*as](#dynamic-element-creation)
+
+### Conditionals
+
+`*else-if` and `*else` elements must directly follow an `*if` or `*else-if` sibling.
+
+```html
+<meta $count=0>
+<button @click="count++">Increment</button>
+
+<div *if="count === 0">Zero</div>
+<div *else-if="count < 5">Less than five</div>
+<div *else>Five or more</div>
+```
 
 ### Loop Iteration
 
