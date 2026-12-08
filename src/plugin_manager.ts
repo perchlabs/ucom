@@ -42,10 +42,10 @@ export default (plugins: Plugin[]): PluginManager  => {
       await Promise.all(plugins.map(v => v.start?.(man)))
     },
     async parse(params: PluginParseParams) {
-      plugins.forEach(async p => await p.parse?.(params))
+      for (const p of plugins) await p.parse?.(params)
     },
     async define(params: PluginDefineParams) {
-      plugins.forEach(async p => await p.define?.(params))
+      for (const p of plugins) await p.define?.(params)
     },
     construct(params: PluginConstructParams): void {
       plugins.forEach(p => p.construct?.(params))
