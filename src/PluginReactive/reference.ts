@@ -57,7 +57,6 @@ export type STORE_TYPE = typeof STORE_MOD_VAR | typeof STORE_MOD_CALC | typeof S
 export const storeMods = new Set<STORE_TYPE>([STORE_MOD_VAR, STORE_MOD_CALC, STORE_MOD_SYNC, STORE_MOD_SAVE])
 
 
-export const TEXT_MOD_HTML = 'html'
 // orientation
 export const TEXT_MOD_INNER = 'inner'
 export const TEXT_MOD_OUTER = 'outer'

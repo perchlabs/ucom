@@ -1,88 +1,50 @@
 import type {
-  // ContextableNode,
   DirectiveHandler,
 } from '../reference.ts'
 import {
-  // isSymbol,
   isMetaElement,
   createDocumentFragment,
   PromiseResolve,
   deleteRange,
 } from '../../common.ts'
 import {
-  signal,
-  trigger,
-} from '../alien-signals/index.ts'
-import {
-  TEXT_MOD_HTML,
   STORE_DEFAULT_INDEX,
 } from '../reference.ts'
-import {
-  // contextableParent,
-  // parentAndAnchor,
-  // createAnchor,
-} from '../utils.ts'
 
-// interface Frag {
-//   start: Text
-//   end: Text
-// }
-
-
-
-export const _text: DirectiveHandler = (
+// Shared by `%%` (text) and `!!` (html).  Whether content is HTML is fixed by the operator, never
+// by a modifier.
+const textHandler = (isHTML: boolean): DirectiveHandler => (
   ctx,
   elRoot,
-  {camel, exp, mods},
+  {camel, exp},
 ) => {
   const exprReal = camel ?? exp
 
-  const isMeta = isMetaElement(elRoot)
-  const isHTML = mods.has(TEXT_MOD_HTML)
+  const [start, end] = [new Text, new Text]
+  elRoot[isMetaElement(elRoot) ? 'before' : 'append'](start, end)
 
-  let [start, end] = [new Text, new Text]
+  // Each evaluation takes a ticket.  A result is only written if no newer evaluation has started
+  // while it was awaiting, and teardown makes any pending result stale.
+  let latestRun = 0
+  ctx.onTeardown(() => latestRun++)
 
-  const anchor = new Comment()
-
-  if (isMeta) {
-    elRoot.before(anchor)
-  } else {
-    elRoot.append(anchor)
-  }
-
-  anchor.before(start)
-  anchor.before(end)
-
-  const $text = signal<string[]>([])
-
-  // setTimeout(() => {
   ctx.effect(async () => {
-    const valRaw = ctx.eval(exprReal ? exprReal : STORE_DEFAULT_INDEX)
-    const valResolved = await PromiseResolve(valRaw)
-    const val = valResolved instanceof Response ? await valResolved.text() : valResolved
-
-    $text().push(String(val))
-    trigger($text)
-  })
-
-  ctx.effect(() => {
-    const text = $text().at(-1)
-
-    if (text !== undefined) {
-      $text([])
-
-      if (isHTML) {
-        deleteRange(start, end, false)
-        // const range = new Range
-        // range.setStartAfter(start)
-        // range.setEndBefore(end)
-        // range.deleteContents()
-
-        const frag = createDocumentFragment(text)
-        end.before(frag)
-      } else {
-        start.nodeValue = text
+    const run = ++latestRun
+    const valResolved = await PromiseResolve(ctx.eval(exprReal || STORE_DEFAULT_INDEX))
+    if (run === latestRun) {
+      const val = valResolved instanceof Response ? await valResolved.text() : valResolved
+      if (run === latestRun) {
+        const text = String(val ?? '')
+        if (isHTML) {
+          deleteRange(start, end, false)
+          end.before(createDocumentFragment(text))
+        } else {
+          start.nodeValue = text
+        }
       }
     }
   })
 }
+
+export const _text = textHandler(false)
+export const _html = textHandler(true)

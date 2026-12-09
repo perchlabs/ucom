@@ -29,16 +29,13 @@ import {
 } from './directives_branch/_promise.ts'
 import { _as } from './directives_branch/_as.ts'
 
-import { _text } from './directives/_text.ts'
-import { _html } from './directives/_html.ts'
+import { _text, _html } from './directives/_text.ts'
 import { _event } from './directives/_event.ts'
 import { _attribute } from './directives/_attribute.ts'
 
-import { _data } from './directives/_data.ts'
+import { _data, withData } from './directives/_data.ts'
 import { _cssprop } from './directives/_cssprop.ts'
 import { _data_cssprop } from './directives/_data_cssprop.ts'
-import { _data_text } from './directives/_data_text.ts'
-import { _data_html } from './directives/_data_html.ts'
 import { _effect } from './directives/_effect.ts'
 import { _receiver, _receiverMeta } from './directives/_receiver.ts'
 import { _pipe, OP_PIPE_TEXT, OP_PIPE_HTML } from './directives/_pipe.ts'
@@ -117,6 +114,9 @@ const branchDirs: [string, BranchDirectiveHandler][] = [
   [OP_PATCH, _promise],
   [OP_DELETE, _promise],
 ]
+
+const _data_text = withData(_text)
+const _data_html = withData(_html)
 
 const containerPreWalk = makeWalkDefinition({
   '#': _receiver,

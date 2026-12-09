@@ -43,17 +43,30 @@ export const _pipe: DirectiveHandler = (
   const registry = registryFor(ctx, targetOp)
 
   const isHTML = op === OP_PIPE_HTML
-  const insert: 'append' | 'prepend' | 'replaceChildren' =
+  const method: 'append' | 'prepend' | 'replaceChildren' =
     mods.has(TEXT_MOD_APPEND) ? 'append' :
     mods.has(TEXT_MOD_PREPEND) ? 'prepend' :
     'replaceChildren'
 
   const $text = signal<string[]>([])
 
+  // Each evaluation takes a ticket.  A result is only delivered if no newer evaluation has
+  // started while it was awaiting.  Otherwise a slow, older promise could overwrite a newer value.
+  let latestRun = 0
+
   ctx.effect(async () => {
+    const run = ++latestRun
+
     const valRaw = ctx.eval(camel ?? STORE_DEFAULT_INDEX)
     const valResolved = await PromiseResolve(valRaw)
+    if (run !== latestRun) {
+      return
+    }
+
     const val = valResolved instanceof Response ? await valResolved.text() : valResolved
+    if (run !== latestRun) {
+      return
+    }
 
     $text().push(String(val))
     trigger($text)
@@ -77,7 +90,7 @@ export const _pipe: DirectiveHandler = (
     const receiver = registry.get(name)
     if (receiver && latest !== undefined && delivered.get(receiver) !== version) {
       delivered.set(receiver, version)
-      receiver[insert](isHTML ? createDocumentFragment(latest) : latest)
+      receiver[method](isHTML ? createDocumentFragment(latest) : latest)
     }
   })
 }

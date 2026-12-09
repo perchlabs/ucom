@@ -35,3 +35,10 @@ export const _data: DirectiveHandler = (
     console.warn(`[$${camel}]`, e)
   }
 }
+
+// Combine `$` with another directive: define the data first, then run the handler on the same
+// definition.  Used for `$%%` and `$!!`.
+export const withData = (handler: DirectiveHandler): DirectiveHandler => (ctx, el, def) => {
+  _data(ctx, el, def)
+  handler(ctx, el, def)
+}
