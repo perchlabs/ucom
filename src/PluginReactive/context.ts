@@ -37,6 +37,8 @@ import {
 } from '../common.ts'
 import { evaluate } from './expression.ts'
 import { walk, walkChildren } from './walk.ts'
+import type { Registry } from './registry.ts'
+import { createRegistry } from './registry.ts'
 
 interface Frag {
   start: Text
@@ -59,9 +61,19 @@ type StoreItemRecord = Record<string, StoreItem>
 
 const syncMap: StoreItemRecord = {}
 
+// Create the root context of a component.  This is the only place a local registry is created.
 export const createContext = (
   man: ComponentManager,
   host: HTMLElement,
+  ptr: ContextableNode,
+  dataRaw: DataRecord = {},
+): Context => makeContext(man, host, createRegistry('Local'), ptr, dataRaw)
+
+// Nested contexts are made by `scope`, which passes down the registry it captured.
+const makeContext = (
+  man: ComponentManager,
+  host: HTMLElement,
+  registry: Registry,
   ptr: ContextableNode,
 
   dataRaw: DataRecord = {},
@@ -84,11 +96,12 @@ export const createContext = (
   const storeName = `${SYS_CODE}-${safeNodeName(host)}`
   const data: DataRecord = {}
   const proxy = createFallbackProxy(data, dataParent)
-  const cleanup: (() => void)[] = []
+  const teardowns: (() => void)[] = []
 
   const ctx: Context = {
     man,
     ptr,
+    registry,
 
     get start() {
       return frag?.start ?? walkable
@@ -103,9 +116,10 @@ export const createContext = (
     },
 
     scope(ptr: Element, dataNew: DataRecord = {}) {
-      const scoped = createContext(
+      const scoped = makeContext(
         man,
         host,
+        registry,
         ptr,
 
         dataNew,
@@ -152,7 +166,7 @@ export const createContext = (
 
     teardown() {
       ArrayFrom(children).forEach(child => child.teardown())
-      cleanup.forEach(fn => fn())
+      teardowns.forEach(fn => fn())
       teardownCallback()
 
       if (!mounted) {
@@ -184,15 +198,15 @@ export const createContext = (
           ? () => { fn() } 
           : fn as EffectFuncNonAsync
 
-        ctx.push(createEffect(fnFix))
+        ctx.onTeardown(createEffect(fnFix))
         if (cleanup) {
-          ctx.push(cleanup)
+          ctx.onTeardown(cleanup)
         }
       })
     },
 
-    push(fn: () => void) {
-      cleanup.push(fn)
+    onTeardown(fn: () => void) {
+      teardowns.push(fn)
     },
 
     eval(exp: string | symbol, data?: DataRecord | null): unknown {

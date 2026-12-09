@@ -1,11 +1,7 @@
 import type {
   DirectiveHandler,
 } from '../reference.ts'
-import {
-  RECEIVER_GLOBAL,
-  globalRegistry,
-  localRegistry,
-} from '../registry.ts'
+import { registryFor } from '../registry.ts'
 
 // Receiver directives `#name` (local) and `##name` (global).
 //
@@ -33,8 +29,7 @@ export const _receiver: DirectiveHandler = (
   }
   el.id = kebab
 
-  const registry = op === RECEIVER_GLOBAL ? globalRegistry(ctx) : localRegistry(ctx)
-  ctx.push(registry.register(kebab, el))
+  ctx.onTeardown(registryFor(ctx, op).register(kebab, el))
 }
 
 // Receivers are not allowed on `<meta>` elements because they are removed after being walked.

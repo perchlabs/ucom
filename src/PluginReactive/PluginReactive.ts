@@ -17,9 +17,6 @@ import type {
   EffectFunc,
 } from './reference.ts'
 import {
-  STORE_PIPE_INDEX,
-} from './reference.ts'
-import {
   ATTRIBUTE_CHANGED,
   CONNECTED,
   DISCONNECTED,
@@ -45,7 +42,6 @@ import {
 import { createContext } from './context.ts'
 import { evaluate } from './expression.ts'
 import { walkChildren } from './walk.ts'
-import { createRegistry } from './registry.ts'
 
 // Proto and constructor constants.
 const FunctionsIndex = Symbol()
@@ -178,10 +174,7 @@ const makeContextData = (
   }: UpgradeComponentConstructor,
   el: UpgradeComponent,
 ) => {
-  const data: DataRecord = {
-    ...funcs,
-    [STORE_PIPE_INDEX]: createRegistry('Local'),
-  }
+  const data: DataRecord = {...funcs}
   ObjectEntriesEach(propDefs, ([kebab, [camel, pipe]]) => {
     data[camel] = pipe(el.getAttribute(kebab))
   })

@@ -14,10 +14,14 @@ import {
   signal,
   trigger,
 } from '../alien-signals/index.ts'
-import { resolveTarget } from '../registry.ts'
+import { KEBAB } from '../../directive.ts'
+import { registryFor } from '../registry.ts'
 
 export const OP_PIPE_TEXT = '|%%'
 export const OP_PIPE_HTML = '|!!'
+
+// A pipe target is a receiver name: `#name` (local) or `##name` (global).
+const reTarget = new RegExp(`^(?<op>##?)(?<name>${KEBAB})$`)
 
 // Pipe directives `|%%name="#target"` (text) and `|!!name="##target"` (html).
 //
@@ -31,12 +35,12 @@ export const _pipe: DirectiveHandler = (
   _el,
   {full, op, camel, exp, mods},
 ) => {
-  const target = resolveTarget(ctx, exp)
-  if (!target) {
+  const {op: targetOp, name} = exp.match(reTarget)?.groups ?? {}
+  if (!name) {
     console.warn(`Pipe '${full}' target '${exp}' must be '#name' or '##name'`)
     return
   }
-  const [registry, name] = target
+  const registry = registryFor(ctx, targetOp)
 
   const isHTML = op === OP_PIPE_HTML
   const insert: 'append' | 'prepend' | 'replaceChildren' =
